@@ -55,7 +55,7 @@ def test_analyze_clean_offline(client):
     assert data["trust_score"] == 100
     assert data["band"] == "Caution"
     assert data["deductions"] == []
-    assert data["id"]
+    assert "id" not in data
 
 
 def test_analyze_http_link_high_risk(client):
@@ -78,10 +78,11 @@ def test_analyze_legal_issues(client):
     assert "illegal" not in reasons.lower().replace("not proof", "")
 
 
-def test_saved_and_history(client):
-    rid = client.post("/api/analyze", json=CLEAN).json()["id"]
-    assert client.get(f"/api/analyses/{rid}").json()["band"]
-    assert client.get("/api/history").json()[0]["id"] == rid
+def test_submission_is_saved_for_repost_check(client, db_session):
+    from app.models import PostingRecord
+
+    client.post("/api/analyze", json=CLEAN)
+    assert db_session.query(PostingRecord).count() == 1
 
 
 def test_validation_errors(client):

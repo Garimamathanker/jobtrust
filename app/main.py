@@ -3,16 +3,14 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.checks.legality import load_rules
 from app.config import BASE_DIR, get_settings
 from app.db import get_session, init_db
-from app.models import PostingRecord
 from app.nlp import get_nlp, model_name
 from app.schemas import AnalyzeRequest
 from app.service import analyze
@@ -48,22 +46,9 @@ def analyze_posting(req: AnalyzeRequest, session: Session = Depends(get_session)
     return analyze(session, req)
 
 
-@app.get("/api/analyses/{analysis_id}")
-def get_analysis(analysis_id: int, session: Session = Depends(get_session)) -> dict:
-    row = session.get(PostingRecord, analysis_id)
-    if row is None or row.result_json is None:
-        raise HTTPException(404, "Analysis not found")
-    return row.result_json
-
-
-@app.get("/api/history")
-def history(limit: int = 10, session: Session = Depends(get_session)) -> list[dict]:
-    rows = session.scalars(select(PostingRecord).order_by(PostingRecord.id.desc()).limit(max(1, min(limit, 50)))).all()
-    return [
-        {"id": r.id, "company": r.company_name, "location": r.location, "trust_score": r.trust_score,
-         "band": r.band, "checked_at": r.created_at.isoformat() if r.created_at else None}
-        for r in rows
-    ]
+# Privacy: there is deliberately NO endpoint that lists or returns stored postings.
+# Submissions are kept only so the repost check can recognise the same job later.
+# Do not add one without authentication (see tests/test_privacy.py).
 
 
 @app.get("/api/rules")

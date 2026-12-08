@@ -68,5 +68,6 @@ def analyze(
         )
         session.add(record)
         session.commit()
-        result["id"] = record.id
+        # No record id in the response: ids are sequential and would reveal
+        # how many postings other people have checked.
     return result

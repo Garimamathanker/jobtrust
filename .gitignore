@@ -1,8 +1,24 @@
+# Virtual environment
 .venv/
+venv/
+
+# Python cache
 __pycache__/
 *.pyc
 .pytest_cache/
-*.db
-*.sqlite3
+
+# Secrets: never commit real settings. .env.example is the safe template.
 .env
+.env.*
+!.env.example
+
+# Databases (SQLite file and its temporary journal files)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Downloaded lookup cache (SEC company list)
 app/data/cache/

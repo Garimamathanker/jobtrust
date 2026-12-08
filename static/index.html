@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobTrust: job posting risk signals</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>JobTrust</h1>
+      <p class="tag">Paste a job posting. See its risk signals and a Trust Score from 0 to 100.</p>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Job posting</h2>
+      <div class="samples">
+        <span>Try a sample:</span>
+        <button type="button" class="ghost" data-sample="0">Clean posting</button>
+        <button type="button" class="ghost" data-sample="1">Legal issues</button>
+        <button type="button" class="ghost" data-sample="2">Likely scam</button>
+      </div>
+      <form id="job-form" novalidate>
+        <label for="description">Job description <span class="req">*</span></label>
+        <textarea id="description" name="description" rows="10" required minlength="30"
+          placeholder="Paste the full job description here"></textarea>
+
+        <div class="row">
+          <div>
+            <label for="company_name">Company name <span class="req">*</span></label>
+            <input id="company_name" name="company_name" required>
+          </div>
+          <div>
+            <label for="company_website">Company website</label>
+            <input id="company_website" name="company_website" placeholder="https://company.com">
+          </div>
+        </div>
+
+        <label for="apply_link">Apply link</label>
+        <input id="apply_link" name="apply_link" placeholder="https://company.com/careers/123">
+
+        <div class="row three">
+          <div>
+            <label for="country">Country</label>
+            <input id="country" name="country" placeholder="US, India, UK...">
+          </div>
+          <div>
+            <label for="state">State / city</label>
+            <input id="state" name="state" placeholder="Colorado, NY...">
+          </div>
+          <div>
+            <label for="posted_date">Posted date</label>
+            <input id="posted_date" name="posted_date" type="date">
+          </div>
+        </div>
+
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <button id="submit" type="submit" class="primary">Check posting</button>
+        <p class="hint">We only use the details you enter plus free public lookups (domain age,
+          Greenhouse/Lever boards, company registries). We never scrape LinkedIn, Indeed or Glassdoor.</p>
+      </form>
+    </section>
+
+    <section id="result" class="card result" aria-live="polite" hidden>
+      <div class="score-head">
+        <div id="gauge" class="gauge"><span id="score-num">-</span><small>/100</small></div>
+        <div>
+          <p id="band" class="band">-</p>
+          <ul id="notes" class="notes"></ul>
+        </div>
+      </div>
+
+      <div id="pillars" class="pillars"></div>
+
+      <h3>Deductions</h3>
+      <div id="deductions"></div>
+
+      <details id="unknown-box">
+        <summary>Checks that could not run (<span id="unknown-count">0</span>)</summary>
+        <ul id="unknown-list" class="plain"></ul>
+      </details>
+
+      <details>
+        <summary>All checks</summary>
+        <div id="all-checks"></div>
+      </details>
+
+      <p id="disclaimer" class="disclaimer"></p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <a href="/docs">API docs</a> · <a href="/api/rules">Legal rules in use</a>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

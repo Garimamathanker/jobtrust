@@ -1,0 +1,48 @@
+# Generic / mass-copied job post templates. A posting more than 85% similar
+# (TF-IDF cosine) to one of these is a risk signal: real jobs are usually specific.
+templates:
+  - id: wfh-data-entry
+    name: Work-from-home data entry (mass template)
+    text: >-
+      We are hiring for work from home data entry jobs. No experience required. Earn
+      $500 per day working from home part time or full time. Only basic computer
+      knowledge and internet connection needed. Flexible hours, work at your own
+      pace. Students, housewives and freshers can apply. Daily payment guaranteed.
+      Limited seats available, apply now and start earning today.
+  - id: online-typing
+    name: Online typing / copy-paste job
+    text: >-
+      Simple online typing and copy paste work. Work from mobile or laptop. Earn
+      30000 to 50000 per month from home. No target, no boss, no interview. Pay a
+      small registration fee to get your login ID and training kit. Payment every
+      week directly to your bank account. Join today, limited vacancies.
+  - id: reshipping
+    name: Package handling / reshipping assistant
+    text: >-
+      Remote package handling assistant needed. Receive packages at your home address,
+      inspect the items, relabel them and ship them to the address we provide. All
+      shipping costs covered. Earn $3000 per month plus bonuses. No experience
+      necessary, training provided. Must be available to receive parcels daily.
+  - id: payment-processing
+    name: Payment processing agent
+    text: >-
+      We are looking for a payment processing agent to receive payments from our
+      customers into your personal bank account and transfer the funds to our
+      company accounts. You keep 10 percent commission of every transaction. Work
+      from home, only a few hours per day, no experience required.
+  - id: generic-boilerplate
+    name: Generic boilerplate job advert
+    text: >-
+      We are looking for a highly motivated and dynamic individual to join our
+      growing team. The ideal candidate is a self-starter with excellent
+      communication skills, attention to detail and the ability to work in a fast
+      paced environment. Responsibilities include various tasks as assigned by the
+      manager. Competitive salary and great growth opportunities. Interested
+      candidates should send their resume immediately.
+  - id: whatsapp-hiring
+    name: Chat-app recruitment message
+    text: >-
+      Hello, we got your resume from a job portal. Our company is hiring part time
+      online workers. Just like videos and give reviews on products and earn 2000 to
+      8000 rupees daily. Contact our HR on WhatsApp or Telegram to get started. No
+      interview needed, salary paid daily.

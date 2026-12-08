@@ -1,0 +1,28 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# In Render: New > Blueprint > pick this repo. It creates one free web service.
+services:
+  - type: web
+    name: jobtrust
+    runtime: python
+    plan: free
+    branch: main
+    autoDeploy: true
+    # The spaCy model is installed from requirements.txt; the check fails the build if it is missing.
+    buildCommand: pip install -r requirements.txt && python -c "import spacy; spacy.load('en_core_web_sm')"
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.4" # keep in step with .python-version
+      - key: JOBTRUST_OFFLINE
+        value: "0"
+      - key: SEC_USER_AGENT
+        value: JobTrust student project
+      # Optional. Render asks for these when the Blueprint is created; leave them empty to skip.
+      # Empty DATABASE_URL = SQLite on the free plan's temporary disk (wiped on every deploy/restart).
+      # For lasting data, paste a PostgreSQL "Internal Database URL" here.
+      - key: DATABASE_URL
+        sync: false
+      # Free key for UK company lookups; empty = UK registry check stays "unknown".
+      - key: COMPANIES_HOUSE_API_KEY
+        sync: false

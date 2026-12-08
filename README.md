@@ -145,6 +145,12 @@ The only thing another user can learn is indirect: if they submit the *same* job
 repost/days-active evidence shows the posted dates seen before (never anyone's text or details).
 
 ## Deploy on Render (free web service)
+
+**Easiest: Blueprint.** In Render choose **New > Blueprint**, pick this repo, and Render reads
+[`render.yaml`](render.yaml): a free Python web service with the commands and variables below.
+When asked for `DATABASE_URL` and `COMPANIES_HOUSE_API_KEY`, leave them empty or paste your values.
+
+**Or by hand:**
 1. Push this repo to GitHub, then in Render: **New > Web Service** > pick the repo, branch `main`.
 2. Runtime **Python 3**, plan **Free**.
 3. **Build Command:**

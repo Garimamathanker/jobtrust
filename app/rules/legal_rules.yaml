@@ -1,0 +1,147 @@
+# JobTrust legal rules
+#
+# A salary rule is ENFORCED only when ALL of these are true:
+#   status: enacted        (proposed bills are never treated as law)
+#   verified: true         (a person / tool actually opened the source link)
+#   source: <link>         (official government page)
+#   effective_from <= the posting date (or today)
+#
+# Rules with verified: false are kept so you can see what still needs checking.
+# They are shown in /api/rules but never cause a deduction.
+#
+# requires:
+#   range           -> a minimum and maximum pay must be shown
+#   range_or_fixed  -> a range OR a single fixed pay amount is enough
+#
+# last_checked = date the source link was opened and read.
+
+salary_rules:
+  - id: us-co
+    name: Colorado Equal Pay for Equal Work Act (SB19-085, C.R.S. 8-5-201)
+    country: US
+    regions: [CO, colorado]
+    status: enacted
+    verified: true
+    effective_from: 2021-01-01
+    requires: range
+    employer_threshold: null
+    source: https://leg.colorado.gov/bills/sb19-085
+    last_checked: 2026-12-08
+    notes: >-
+      Bill page shows "Became Law", Governor signed 2019-05-22, effective 2021-01-01.
+      Requires employers to announce the pay range for job openings. Later amendments
+      to C.R.S. 8-5-201 were not checked.
+
+  - id: us-ny
+    name: New York State Labor Law 194-b (pay transparency)
+    country: US
+    regions: [NY, new york, new york state]
+    status: enacted
+    verified: true
+    effective_from: 2023-09-17
+    requires: range_or_fixed
+    employer_threshold: 4
+    source: https://www.nysenate.gov/legislation/laws/LAB/194-B
+    last_checked: 2026-12-08
+    notes: >-
+      Section is in force in the Labor Law (revision 2023-09-22). Employers with four or
+      more employees must disclose "the compensation or a range of compensation".
+      Effective date is not shown on the page; 2023-09-17 is the commonly cited date.
+
+  - id: us-nyc
+    name: New York City Human Rights Law - pay transparency
+    country: US
+    regions: [new york city, nyc, manhattan, brooklyn, queens, bronx, staten island]
+    status: enacted
+    verified: true
+    effective_from: 2022-11-01
+    requires: range
+    employer_threshold: null
+    source: https://www.nyc.gov/site/cchr/media/pay-transparency.page
+    last_checked: 2026-12-08
+    notes: Page says "Effective November 1, 2022 ... employers [must] include a good faith pay range in all job advertisements."
+
+  - id: us-mn
+    name: Minnesota Statutes 181.173 (pay transparency)
+    country: US
+    regions: [MN, minnesota]
+    status: enacted
+    verified: true
+    effective_from: 2025-01-01
+    requires: range_or_fixed
+    employer_threshold: 30
+    source: https://www.revisor.mn.gov/statutes/cite/181.173
+    last_checked: 2026-12-08
+    notes: >-
+      Enacted by 2024 c 110 art 7 s 2. Employers with 30+ employees in Minnesota must list
+      a starting salary range (not open ended), or a fixed pay rate if no range is planned.
+      Effective date is not shown on the page; 2025-01-01 is the commonly cited date.
+
+  # ---- Not verified: source page could not be opened on 2026-12-08. NOT enforced. ----
+  - id: us-ca
+    name: California Labor Code 432.3 (SB 1162)
+    country: US
+    regions: [CA, california]
+    status: enacted
+    verified: false
+    effective_from: 2023-01-01
+    requires: range
+    employer_threshold: 15
+    source: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=432.3
+    last_checked: null
+    notes: Official page returned HTTP 403 to our checker. Verify manually, then set verified true and last_checked.
+
+  - id: us-wa
+    name: Washington RCW 49.58.110
+    country: US
+    regions: [WA, washington]
+    status: enacted
+    verified: false
+    effective_from: 2023-01-01
+    requires: range
+    employer_threshold: 15
+    source: https://app.leg.wa.gov/RCW/default.aspx?cite=49.58.110
+    last_checked: null
+    notes: Official page failed with a TLS error. Verify manually.
+
+  - id: us-il
+    name: Illinois Equal Pay Act 820 ILCS 112/10 (pay scale in postings)
+    country: US
+    regions: [IL, illinois]
+    status: enacted
+    verified: false
+    effective_from: 2025-01-01
+    requires: range
+    employer_threshold: 15
+    source: https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=082001120K10
+    last_checked: null
+    notes: Official page returned HTTP 403. Verify manually.
+
+  - id: us-md
+    name: Maryland Labor and Employment 3-304.2 (wage range in postings)
+    country: US
+    regions: [MD, maryland]
+    status: enacted
+    verified: false
+    effective_from: 2024-10-01
+    requires: range
+    employer_threshold: null
+    source: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-304.2
+    last_checked: null
+    notes: Not opened by our checker. Verify manually.
+
+# No salary rule exists for India: there is no general law requiring pay in job ads.
+# Locations with no matching enforced rule -> salary check passes ("no verified rule").
+
+# Questions that may be discriminatory. Applied everywhere (not tied to one law).
+# Many laws restrict these (e.g. US Title VII / ADEA / ADA, UK Equality Act 2010).
+discrimination:
+  deduction: 50
+  source: https://www.eeoc.gov/prohibited-employment-policiespractices
+  last_checked: null
+  note: General guidance; asking about these topics is a risk signal, not proof of illegality.
+
+unpaid_task:
+  deduction: 20
+  max_hours: 3
+  note: Long unpaid work before any interview is a common exploitation / scam pattern.

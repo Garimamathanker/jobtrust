@@ -11,8 +11,7 @@ Built with Python, FastAPI, SQLAlchemy, spaCy, scikit-learn, plain HTML/CSS/JS a
 cd C:\Users\DELL\jobtrust
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1          # if blocked: Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-pip install -r requirements.txt
-python -m spacy download en_core_web_sm
+pip install -r requirements-dev.txt    # includes the spaCy model and pytest
 uvicorn app.main:app --reload
 ```
 
@@ -110,7 +109,7 @@ Copy `.env.example` to `.env`, or set variables in PowerShell (`$env:NAME = "val
 ## Project layout
 ```
 app/
-  main.py            FastAPI routes (/, /api/analyze, /api/rules, /api/history, /api/health)
+  main.py            FastAPI routes (/, /api/analyze, /api/rules, /api/health)
   service.py         runs all checks, saves the result
   scoring.py         combines pillars into the Trust Score and band
   checks/
@@ -125,7 +124,7 @@ app/
   data/generic_templates.yaml
   models.py, db.py, config.py, nlp.py, location.py, schemas.py
 static/              index.html, style.css, app.js
-tests/               pytest suite (117 tests, offline, fake HTTP)
+tests/               pytest suite (offline, fake HTTP)
 ```
 
 ## API example (PowerShell)
@@ -137,6 +136,28 @@ $body = @{
 } | ConvertTo-Json
 Invoke-RestMethod -Uri http://127.0.0.1:8000/api/analyze -Method Post -Body $body -ContentType "application/json"
 ```
+
+## Privacy
+Every checked posting is stored, only so the repost check can recognise the same job later.
+**No endpoint lists or returns stored postings**, and the API response carries no record id.
+`tests/test_privacy.py` fails if a new route is added without a privacy review.
+The only thing another user can learn is indirect: if they submit the *same* job text, the
+repost/days-active evidence shows the posted dates seen before (never anyone's text or details).
+
+## Deploy on Render (free web service)
+1. Push this repo to GitHub, then in Render: **New > Web Service** > pick the repo, branch `main`.
+2. Runtime **Python 3**, plan **Free**.
+3. **Build Command:**
+   `pip install -r requirements.txt && python -c "import spacy; spacy.load('en_core_web_sm')"`
+   (the spaCy model is in `requirements.txt`; the second part fails the build if it did not install)
+4. **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+5. **Health Check Path:** `/api/health`
+6. Environment variables: `PYTHON_VERSION=3.12.4` (also pinned in `.python-version`), `JOBTRUST_OFFLINE=0`,
+   optional `DATABASE_URL`, `SEC_USER_AGENT`, `COMPANIES_HOUSE_API_KEY`.
+
+On the free plan the disk is temporary: the default SQLite file is wiped on every deploy or restart,
+which resets repost history. For lasting data, create a Render PostgreSQL database and set
+`DATABASE_URL` to its **Internal Database URL** (`postgresql://...` works as is).
 
 ## Known limits
 - Pattern matching can miss cleverly worded questions or flag unusual safe sentences. Always read the evidence.

@@ -54,8 +54,11 @@ T = 0.45*Authenticity + 0.30*Legality + 0.25*Legitimacy
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python -m spacy download en_core_web_sm
+pip install -r requirements-dev.txt   # runtime deps + spaCy model + pytest
 pytest -q
 uvicorn app.main:app --reload
 ```
+
+## Deployment and privacy rules
+- Render: Python pinned in `.python-version` (3.12.4); spaCy model is a pinned wheel in requirements.txt.
+- Never add an endpoint that lists or returns stored postings (tests/test_privacy.py guards this).

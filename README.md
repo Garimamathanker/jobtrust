@@ -1,5 +1,7 @@
 # JobTrust
 
+[![tests](https://github.com/Garimamathanker/jobtrust/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Garimamathanker/jobtrust/actions/workflows/tests.yml)
+
 JobTrust is a web app that checks a job posting for **risk signals** and gives it a **Trust Score from 0 to 100**.
 It does not decide that a job is fake or illegal. It shows what it found and why, so you can decide.
 
